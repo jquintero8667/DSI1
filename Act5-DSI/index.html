@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UI Kit - Sistema de rescates y adopciones animales</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="ui-container">
+    <header class="ui-header">
+      <h1>Apolo System: Control de rescates y adopciones</h1>
+      <p>Librería de componentes visuales reutilizables desarrollada en CSS3.</p>
+    </header>
+
+    <main>
+      <!-- sección 1: botones -->
+      <section class="ui-section" aria-labelledby="sec-botones">
+        <h2 id="sec-botones" class="ui-section__title">1. Botones de acción</h2>
+        <div class="ui-row">
+          <button type="button" class="btn btn--primary">Registrar rescate (primario)</button>
+          <button type="button" class="btn btn--secondary">Ver historial (secundario)</button>
+          <button type="button" class="btn btn--danger">Cerrar caso / Eliminar (peligro)</button>
+        </div>
+      </section>
+
+      <!-- sección 2: alertas / badges -->
+      <section class="ui-section" aria-labelledby="sec-badges">
+        <h2 id="sec-badges" class="ui-section__title">2. Alertas de urgencia y estado (badges)</h2>
+        <div class="ui-row">
+          <span class="badge badge--high">Urgencia alta • Atención inmediata</span>
+          <span class="badge badge--medium">Urgencia media • En tratamiento</span>
+          <span class="badge badge--low">Urgencia baja • Listo para adopción</span>
+        </div>
+      </section>
+
+      <!-- sección 3: formularios -->
+      <section class="ui-section" aria-labelledby="sec-formularios">
+        <h2 id="sec-formularios" class="ui-section__title">3. Controles de formulario</h2>
+        <form class="ui-grid" onsubmit="event.preventDefault();">
+          <div class="form-group">
+            <label for="animal-name" class="form-label">Nombre temporal del animal</label>
+            <input type="text" id="animal-name" class="form-control" placeholder="Ej. Chop, Mini, Rocky...">
+          </div>
+
+          <div class="form-group">
+            <label for="urgency-level" class="form-label">Nivel de urgencia del rescate</label>
+            <select id="urgency-level" class="form-control">
+              <option value="">Seleccione una prioridad...</option>
+              <option value="alta">Alta (herido / riesgo vital)</option>
+              <option value="media">Media (desnutrición / resguardo)</option>
+              <option value="baja">Baja (sano / en adopción)</option>
+            </select>
+          </div>
+        </form>
+      </section>
+
+      <!-- sección 4: tarjetas (cards) -->
+      <section class="ui-section" aria-labelledby="sec-cards">
+        <h2 id="sec-cards" class="ui-section__title">4. Tarjetas de fichas animales (Cards)</h2>
+        <div class="ui-grid">
+          <!-- tarjeta 1 -->
+          <article class="card">
+            <div class="card__header">
+              <h3 class="card__title">Caso #104 - Chop</h3>
+              <span class="badge badge--high">Urgencia Alta</span>
+            </div>
+            <div class="card__body">
+              <p class="card__meta"><strong>Especie:</strong> Canino • <strong>Ubicación:</strong> Av. Manabí</p>
+              <p>Encontrado con lesión en pata delantera derecha. Requiere valoración veterinaria urgente y traslado a una clínica.</p>
+            </div>
+            <div class="card__footer">
+              <button type="button" class="btn btn--secondary">Detalles</button>
+              <button type="button" class="btn btn--primary">Asignar rescatista</button>
+            </div>
+          </article>
+
+          <!-- tarjeta 2 -->
+          <article class="card">
+            <div class="card__header">
+              <h3 class="card__title">Caso #105 - Mini</h3>
+              <span class="badge badge--low">En adopción</span>
+            </div>
+            <div class="card__body">
+              <p class="card__meta"><strong>Especie:</strong> Felino • <strong>Edad:</strong> 8 meses</p>
+              <p>Vacunada, desparasitada y esterilizada. Muy tranquila y acostumbrada a convivir en interiores.</p>
+            </div>
+            <div class="card__footer">
+              <button type="button" class="btn btn--danger">Archivar</button>
+              <button type="button" class="btn btn--primary">Adoptar</button>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+</body>
+</html>
+
