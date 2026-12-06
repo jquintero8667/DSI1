@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reportar rescate - Refugio Animal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="ui-container">
+            <h1>Refugio Animal</h1>
+            <p>Sistema de Control de Rescate y Adopción Animal</p>
+        </div>
+    </header>
+
+    <nav class="site-nav">
+        <div class="ui-container">
+            <ul class="site-nav__list">
+                <li><a href="index.html" class="site-nav__link">Inicio</a></li>
+                <li><a href="reportar.html" class="site-nav__link site-nav__link--active">Reportar rescate</a></li>
+                <li><a href="rescates.html" class="site-nav__link">Casos de rescate</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="site-main">
+        <div class="ui-container">
+            <section class="ui-section">
+                <h2 class="ui-section__title">Reportar un animal rescatado</h2>
+                <p>Completa los siguientes campos para registrar la información del caso.</p>
+            </section>
+
+            <section class="ui-section">
+                <div class="form-container">
+                    <h2 class="ui-section__title">Información del rescate</h2>
+
+                    <form action="#" method="get">
+                        <fieldset class="form-fieldset">
+                            <legend class="form-legend">Información del caso</legend>
+
+                            <div class="form-group">
+                                <label for="titulo" class="form-label">Título del caso o nombre provisional:</label>
+                                <input type="text" id="titulo" name="titulo" class="form-control" maxlength="100" placeholder="Ej. Cachorro encontrado en parque central" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="categoria" class="form-label">Categoría del animal:</label>
+                                <select id="categoria" name="categoria" class="form-control" required>
+                                    <option value="">Seleccione una categoría</option>
+                                    <option value="perros">Perros</option>
+                                    <option value="gatos">Gatos</option>
+                                    <option value="otros">Fauna silvestre</option>
+                                </select>
+                            </div>
+
+                            <fieldset class="form-fieldset">
+                                <legend class="form-legend">Nivel de urgencia</legend>
+                                <div class="radio-group">
+                                    <label for="urgencia-alta" class="radio-option">
+                                        <input type="radio" id="urgencia-alta" name="urgencia" value="alta" required>
+                                        <span>Alta</span>
+                                    </label>
+                                    <label for="urgencia-media" class="radio-option">
+                                        <input type="radio" id="urgencia-media" name="urgencia" value="media">
+                                        <span>Media</span>
+                                    </label>
+                                    <label for="urgencia-baja" class="radio-option">
+                                        <input type="radio" id="urgencia-baja" name="urgencia" value="baja">
+                                        <span>Baja</span>
+                                    </label>
+                                </div>
+                            </fieldset>
+
+                            <div class="form-group">
+                                <label for="descripcion" class="form-label">Descripción de la condición del animal:</label>
+                                <textarea id="descripcion" name="descripcion" class="form-control" rows="5" maxlength="1000" placeholder="Describe lesiones visibles, ubicación exacta o comportamiento..." required></textarea>
+                            </div>
+
+                            <div class="ui-row form-actions">
+                                <button type="submit" class="btn btn--primary">Registrar caso</button>
+                                <button type="reset" class="btn btn--secondary">Limpiar formulario</button>
+                            </div>
+                        </fieldset>
+                    </form>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="ui-container">
+            <p>Refugio Animal - Sistema de Control de Rescate y Adopción</p>
+            <p>Universidad Técnica de Manabí</p>
+        </div>
+    </footer>
+</body>
+</html>

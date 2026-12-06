@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casos de rescate - Refugio Animal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="ui-container">
+            <h1>Refugio Animal</h1>
+            <p>Sistema de Control de Rescate y Adopción Animal</p>
+        </div>
+    </header>
+
+    <nav class="site-nav">
+        <div class="ui-container">
+            <ul class="site-nav__list">
+                <li><a href="index.html" class="site-nav__link">Inicio</a></li>
+                <li><a href="reportar.html" class="site-nav__link">Reportar rescate</a></li>
+                <li><a href="rescates.html" class="site-nav__link site-nav__link--active">Casos de rescate</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="site-main">
+        <div class="ui-container">
+            <section class="ui-section">
+                <h2 class="ui-section__title">Casos de rescate registrados</h2>
+                <p>Consulta los casos de animales rescatados y su estado de atención.</p>
+            </section>
+
+            <section class="ui-section">
+                <h2 class="ui-section__title">Listado de casos</h2>
+                <article class="card">
+                    <div class="card__header">
+                        <h3 class="card__title">Detalle de los casos registrados</h3>
+                        <span class="badge badge--neutral">4 Registros</span>
+                    </div>
+                    <div class="card__body">
+                        <table class="ui-table">
+                            <caption>Registro de casos de rescate (datos de ejemplo)</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Código</th>
+                                    <th scope="col">Caso</th>
+                                    <th scope="col">Categoría</th>
+                                    <th scope="col">Urgencia</th>
+                                    <th scope="col">Estado</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td data-label="Código"><strong>RC001</strong></td>
+                                    <td data-label="Caso">Perro encontrado en un parque</td>
+                                    <td data-label="Categoría">Perros</td>
+                                    <td data-label="Urgencia"><span class="badge badge--high">Alta</span></td>
+                                    <td data-label="Estado">En atención</td>
+                                </tr>
+                                <tr>
+                                    <td data-label="Código"><strong>RC002</strong></td>
+                                    <td data-label="Caso">Gato rescatado</td>
+                                    <td data-label="Categoría">Gatos</td>
+                                    <td data-label="Urgencia"><span class="badge badge--medium">Media</span></td>
+                                    <td data-label="Estado">En evaluación</td>
+                                </tr>
+                                <tr>
+                                    <td data-label="Código"><strong>RC003</strong></td>
+                                    <td data-label="Caso">Loro herido encontrado</td>
+                                    <td data-label="Categoría">Otros</td>
+                                    <td data-label="Urgencia"><span class="badge badge--high">Alta</span></td>
+                                    <td data-label="Estado">Derivado a veterinario</td>
+                                </tr>
+                                <tr>
+                                    <td data-label="Código"><strong>RC004</strong></td>
+                                    <td data-label="Caso">Perro reportado en abandono</td>
+                                    <td data-label="Categoría">Perros</td>
+                                    <td data-label="Urgencia"><span class="badge badge--low">Baja</span></td>
+                                    <td data-label="Estado">En seguimiento</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+            </section>
+
+            <section class="ui-section">
+                <h2 class="ui-section__title">Registrar otro caso</h2>
+                <div class="ui-row">
+                    <a href="reportar.html" class="btn btn--primary">Ir al formulario de reporte</a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="ui-container">
+            <p>Refugio Animal - Sistema de Control de Rescate y Adopción</p>
+            <p>Universidad Técnica de Manabí</p>
+        </div>
+    </footer>
+</body>
+</html>

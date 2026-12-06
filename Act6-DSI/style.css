@@ -1,0 +1,537 @@
+/* ==========================================================================
+   1. DESIGN SYSTEM TOKENS (:root) & RESET
+   ========================================================================== */
+:root {
+  /* Paleta de Colores Corporativa - Rescate y Adopción Animal */
+  --color-primary: #1b6b63;        /* Verde azulado confianza / naturaleza */
+  --color-primary-hover: #134e48;
+  --color-secondary: #475569;      /* Gris pizarra neutro */
+  --color-secondary-hover: #334155;
+
+  /* Estados Semánticos */
+  --color-success: #16a34a;        /* Baja urgencia / Adoptado */
+  --color-success-bg: #dcfce7;
+  --color-warning: #d97706;        /* Media urgencia / En tratamiento */
+  --color-warning-bg: #fef3c7;
+  --color-danger: #dc2626;         /* Alta urgencia / Peligro */
+  --color-danger-hover: #b91c1c;
+  --color-danger-bg: #fee2e2;
+
+  /* Superficies y Texto */
+  --color-bg: #f8fafc;
+  --color-surface: #ffffff;
+  --color-text: #0f172a;
+  --color-text-muted: #64748b;
+  --color-border: #cbd5e1;
+
+  /* Tipografía Base */
+  --font-family-base: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-size-base: 16px;
+
+  /* Espaciado, Bordes y Sombras */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.75rem;
+  --radius-full: 9999px;
+  --shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
+  --shadow-focus: 0 0 0 3px rgba(27, 107, 99, 0.25);
+  --transition-fast: 0.2s ease-in-out;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==========================================================================
+   2. ESTRUCTURA Y LAYOUT PRINCIPAL (HEADER, NAVBAR, MAIN, FOOTER)
+   ========================================================================== */
+.ui-container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* Cabecera Corporativa */
+.site-header {
+  background-color: var(--color-primary);
+  color: #ffffff;
+  padding: 1.75rem 0;
+}
+
+.site-header h1 {
+  font-size: 1.85rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.site-header p {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.95rem;
+}
+
+/* Barra de Navegación Adaptable (Flexbox) */
+.site-nav {
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.site-nav__list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.75rem 0;
+}
+
+.site-nav__link {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  color: var(--color-text);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-radius: var(--radius-sm);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.site-nav__link:hover {
+  background-color: #f1f5f9;
+  color: var(--color-primary);
+}
+
+.site-nav__link--active {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.site-nav__link--active:hover {
+  background-color: var(--color-primary-hover);
+  color: #ffffff;
+}
+
+/* Contenedor Principal */
+.site-main {
+  flex: 1;
+  padding: 2rem 0;
+}
+
+.ui-section {
+  background-color: var(--color-surface);
+  padding: 1.5rem;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  margin-bottom: 2rem;
+}
+
+.ui-section__title {
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text);
+}
+
+.ui-section__subtitle {
+  color: var(--color-text-muted);
+  margin-bottom: 1rem;
+}
+
+.ui-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+}
+
+.ui-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+/* Pie de Página */
+.site-footer {
+  background-color: var(--color-text);
+  color: #cbd5e1;
+  text-align: center;
+  padding: 1.5rem 1rem;
+  margin-top: auto;
+  font-size: 0.9rem;
+}
+
+.site-footer p + p {
+  margin-top: 0.25rem;
+  color: var(--color-text-muted);
+}
+
+/* ==========================================================================
+   3. COMPONENTE: BOTONES (.btn)
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.25rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  border: 2px solid transparent;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.btn:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn--primary {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.btn--primary:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.btn--secondary {
+  background-color: var(--color-secondary);
+  color: #ffffff;
+}
+
+.btn--secondary:hover {
+  background-color: var(--color-secondary-hover);
+}
+
+.btn--danger {
+  background-color: var(--color-danger);
+  color: #ffffff;
+}
+
+.btn--danger:hover {
+  background-color: var(--color-danger-hover);
+}
+
+/* ==========================================================================
+   4. COMPONENTE: FORMULARIOS (.form-group, .form-control, .form-fieldset)
+   ========================================================================== */
+.form-container {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.form-fieldset {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.form-legend {
+  font-weight: 700;
+  color: var(--color-primary);
+  padding: 0 0.5rem;
+  font-size: 1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1.25rem;
+  width: 100%;
+}
+
+.form-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.form-control {
+  width: 100%;
+  padding: 0.625rem 0.875rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.form-control::placeholder {
+  color: var(--color-text-muted);
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-focus);
+}
+
+.radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  padding-top: 0.25rem;
+}
+
+.radio-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.radio-option input[type="radio"] {
+  accent-color: var(--color-primary);
+  width: 1.1rem;
+  height: 1.1rem;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   5. COMPONENTE: ALERTAS / ETIQUETAS (.badge)
+   ========================================================================== */
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+}
+
+.badge--high {
+  background-color: var(--color-danger-bg);
+  color: var(--color-danger);
+  border: 1px solid rgba(220, 38, 38, 0.3);
+}
+
+.badge--medium {
+  background-color: var(--color-warning-bg);
+  color: var(--color-warning);
+  border: 1px solid rgba(217, 119, 6, 0.3);
+}
+
+.badge--low {
+  background-color: var(--color-success-bg);
+  color: var(--color-success);
+  border: 1px solid rgba(22, 163, 74, 0.3);
+}
+
+.badge--neutral {
+  background-color: #f1f5f9;
+  color: var(--color-secondary);
+  border: 1px solid var(--color-border);
+}
+
+/* ==========================================================================
+   6. COMPONENTE: TARJETAS DE RESCATE (.card)
+   ========================================================================== */
+.card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.25rem;
+  background-color: #f1f5f9;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.card__title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.card__body {
+  padding: 1.25rem;
+  flex-grow: 1;
+}
+
+.card__meta {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  margin-bottom: 0.75rem;
+}
+
+.card__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding: 0.875rem 1.25rem;
+  border-top: 1px solid var(--color-border);
+  background-color: #fafafa;
+}
+
+/* ==========================================================================
+   7. COMPONENTE: TABLAS RESPONSIVAS (.ui-table)
+   ========================================================================== */
+.ui-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.ui-table caption {
+  caption-side: bottom;
+  padding: 0.75rem 0 0;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  text-align: left;
+}
+
+.ui-table th,
+.ui-table td {
+  padding: 0.875rem 1rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.ui-table thead th {
+  background-color: #f1f5f9;
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--color-secondary);
+}
+
+.ui-table tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+/* ==========================================================================
+   8. MEDIA QUERIES (ADAPTABILIDAD TABLETS Y MÓVILES < 768px)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .site-header {
+    padding: 1.25rem 0;
+  }
+
+  .site-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .site-nav__list {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .site-nav__link {
+    width: 100%;
+    text-align: center;
+  }
+
+  .ui-section {
+    padding: 1.25rem;
+  }
+
+  .ui-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ui-table thead {
+    display: none;
+  }
+
+  .ui-table,
+  .ui-table tbody,
+  .ui-table tr,
+  .ui-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .ui-table tr {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    margin-bottom: 1rem;
+    background-color: var(--color-surface);
+  }
+
+  .ui-table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: right;
+    padding: 0.65rem 0.875rem;
+  }
+
+  .ui-table td::before {
+    content: attr(data-label);
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    color: var(--color-secondary);
+    text-align: left;
+    margin-right: 1rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .ui-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ui-row .btn,
+  .form-actions .btn {
+    width: 100%;
+  }
+
+  .radio-group {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .form-fieldset {
+    padding: 1rem;
+  }
+}
